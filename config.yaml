@@ -1,0 +1,10 @@
+municipality: "MUNICIPALITY OF MACONACON"
+province: "Province of Isabela"
+period: "From Config File"
+default_amount: 3000
+
+signatories:
+  mayor: "Mayor from Config"
+  accountant: "[Your Accountant Name]"
+  treasurer: "[Your Treasurer Name]"
+  mswdo: "[Your MSWDO Name]"
