@@ -4,7 +4,7 @@ Data loading and validation for payroll generator
 
 import pandas as pd
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 from dataclasses import dataclass
 
 

@@ -2,7 +2,6 @@
 Utility functions for the payroll generator
 """
 from pathlib import Path
-from typing import Optional
 
 
 def find_project_root(marker_file: str = "pyproject.toml") -> Path:

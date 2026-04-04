@@ -66,7 +66,7 @@ class PayrollGenerator:
         # Validate data
         is_valid, errors = self.data_loader.validate_data(df_mapped, payroll_type)
         if not is_valid:
-            raise ValueError(f"Data validation failed:\n" + "\n".join(f"  - {e}" for e in errors))
+            raise ValueError("Data validation failed:\n" + "\n".join(f"  - {e}" for e in errors))
 
         if verbose:
             print("✓ Data validation passed")
@@ -133,7 +133,7 @@ class PayrollGenerator:
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
         if verbose:
-            print(f"\n📝 Generating payroll document...")
+            print("\n📝 Generating payroll document...")
             print(f"   Type: {payroll_type}")
             print(f"   Records: {len(records)}")
             print(f"   Output: {output_file}")

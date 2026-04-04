@@ -1,7 +1,7 @@
 [project]
 name = "payroll-generator"
 version = "0.1.0"
-description = "Add your description here"
+description = "Automated payroll document generation tool for government assistance programs"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -36,6 +36,14 @@ python_files = ["test_*.py"]
 [tool.ruff]
 line-length = 88
 target-version = "py38"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "pytest-mock>=3.15.1",
+    "ruff>=0.14.3",
+]
 
 [project.scripts]
 payroll-generator = "payroll_generator.main:main"

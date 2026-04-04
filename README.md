@@ -20,8 +20,11 @@ Automated payroll document generation tool for government assistance programs. G
 # Clone or download the project
 cd payroll_generator
 
-# Install dependencies
-pip install -r requirements.txt
+# Install with uv (recommended)
+uv sync
+
+# Or with pip
+pip install -e .
 ```
 
 ## 📁 Project Structure
@@ -29,16 +32,24 @@ pip install -r requirements.txt
 ```
 payroll_generator/
 │
-├── generate_payroll.py          # Main CLI script
-├── payroll/
+├── src/payroll_generator/
 │   ├── __init__.py
-│   ├── config.py                # Configuration management
-│   ├── data_loader.py           # Data loading & validation
-│   ├── excel_writer.py          # Excel generation
-│   └── generator.py             # Main generator logic
+│   ├── __main__.py              # CLI entry point
+│   ├── main.py                  # CLI logic
+│   ├── logging_config.py        # Logging setup
+│   ├── utils.py                 # Utility functions
+│   └── core/
+│       ├── __init__.py
+│       ├── config.py            # Configuration management
+│       ├── data_loader.py       # Data loading & validation
+│       ├── excel_writer.py      # Excel generation
+│       └── generator.py         # Main generator logic
 │
-├── templates/                   # (Optional) Custom templates
-├── requirements.txt
+├── configs/                     # Configuration files
+├── data/
+│   ├── inputs/                  # Source data files
+│   └── outputs/                 # Generated files
+├── pyproject.toml
 └── README.md
 ```
 
@@ -48,17 +59,17 @@ payroll_generator/
 
 ```bash
 # Generate college students payroll
-python generate_payroll.py --type college-students --source students.csv
+python -m payroll_generator --type college-students --source data/inputs/students.csv
 
 # Generate with custom signatories
-python generate_payroll.py \
+python -m payroll_generator \
     --type college-students \
     --source students.csv \
     --mayor "Hon. Juan Dela Cruz" \
     --accountant "Maria Santos"
 
 # Auto-detect type and split by barangay
-python generate_payroll.py --source data.csv --split-by barangay
+python -m payroll_generator --source data.csv --split-by barangay
 ```
 
 ### Input File Format
@@ -110,12 +121,12 @@ name,birthdate,age,barangay,amount
 
 ### Example 1: Simple Generation
 ```bash
-python generate_payroll.py --source college_students.csv
+python -m payroll_generator --source college_students.csv
 ```
 
 ### Example 2: With Custom Signatories
 ```bash
-python generate_payroll.py \
+python -m payroll_generator \
     --type senior-citizens \
     --source seniors.xlsx \
     --mayor "Hon. Pedro Reyes" \
@@ -127,7 +138,7 @@ python generate_payroll.py \
 
 ### Example 3: Split by Barangay
 ```bash
-python generate_payroll.py \
+python -m payroll_generator \
     --type pwd \
     --source pwd_beneficiaries.csv \
     --split-by barangay \
@@ -136,7 +147,7 @@ python generate_payroll.py \
 
 ### Example 4: Dry Run (Testing)
 ```bash
-python generate_payroll.py \
+python -m payroll_generator \
     --source data.csv \
     --dry-run \
     --verbose
@@ -167,7 +178,7 @@ templates:
 
 Use it:
 ```bash
-python generate_payroll.py --source data.csv --config config.yaml
+python -m payroll_generator --source data.csv --config config.yaml
 ```
 
 ## 📊 Column Mapping
